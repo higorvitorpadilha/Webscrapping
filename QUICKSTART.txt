@@ -1,0 +1,121 @@
+INÍCIO RÁPIDO
+
+1. INSTALAR DEPENDÊNCIAS
+
+   python setup.py
+
+   ou
+
+   pip install -r requirements.txt
+
+
+2. EXECUTAR O SCRAPING
+
+   python main.py
+
+   Vai coletar todos os livros e salvar em livros.csv e books.db
+
+
+3. VER OS DADOS
+
+   python view_data.py      - Menu interativo
+   python exemplos.py        - Exemplos dos módulos
+   python analisa_avancada.py - Análise mais detalhada
+
+
+4. ARQUIVOS GERADOS
+
+   livros.csv - Dados em CSV
+   books.db   - Banco de dados SQLite
+    • books.db         - Banco de dados SQLite
+    • relatorio.txt    - Relatório (opcional)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔍 EXEMPLOS DE USO
+──────────────────────────────────────────────────────────────────────────────
+
+1️⃣  USO BÁSICO (main.py)
+   python main.py
+
+2️⃣  VER DADOS (view_data.py)
+   python view_data.py
+   → Opção 1: Ver dados CSV
+   → Opção 2: Ver dados do banco
+   → Opção 3: Ver estatísticas
+   → Opção 4: Buscar por palavra-chave
+
+3️⃣  EXEMPLOS DE CÓDIGO (exemplos.py)
+   python exemplos.py
+   → Exemplo 1: Scraping básico
+   → Exemplo 2: Scraping customizado
+   → Exemplo 3: Banco de dados
+   → Exemplo 4: Análise com Pandas
+   → Exemplo 5: Pipeline completo
+
+4️⃣  ANÁLISE AVANÇADA (analise_avancada.py)
+   python analisa_avancada.py
+   → Gerar relatório de texto
+   → Salvar relatório em arquivo
+   → Exportar para Excel
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 DICAS
+──────────────────────────────────────────────────────────────────────────────
+
+✓ Se quiser mais controle: Veja exemplos.py
+✓ Se quiser análises: Use view_data.py ou analise_avancada.py
+✓ Se quiser usar em código próprio: Importe scraper.py e database.py
+✓ Para Excel: pip install openpyxl
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️  PROBLEMAS COMUNS
+──────────────────────────────────────────────────────────────────────────────
+
+P: "ModuleNotFoundError: No module named 'requests'"
+R: Execute: pip install -r requirements.txt
+
+P: "Connection refused" ou erro de conexão
+R: Verifique sua internet. O site pode estar indisponível.
+
+P: "Database is locked"
+R: Feche outros programas que usam books.db
+
+P: Script muito lento
+R: Aumentar delay em scraper.py é normal (respeita servidor)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 ESTRUTURA DO PROJETO
+──────────────────────────────────────────────────────────────────────────────
+
+main.py              → Script principal (execute isto!)
+scraper.py           → Módulo de web scraping
+database.py          → Módulo de banco de dados SQLite
+view_data.py         → Visualizador de dados
+exemplos.py          → Exemplos de uso
+analise_avancada.py  → Análises e relatórios
+setup.py             → Setup automático
+requirements.txt     → Dependências Python
+README.md            → Documentação completa
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 FLUXO RECOMENDADO
+──────────────────────────────────────────────────────────────────────────────
+
+1. python setup.py              (instalar dependências)
+2. python main.py               (fazer scraping)
+3. python view_data.py          (ver dados coletados)
+4. python analise_avancada.py   (análise mais profunda)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📖 PARA MAIS INFORMAÇÕES
+──────────────────────────────────────────────────────────────────────────────
+
+Veja o arquivo README.md para documentação completa e detalhada!
+
+═══════════════════════════════════════════════════════════════════════════════

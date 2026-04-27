@@ -1,0 +1,249 @@
+ESTRUTURA DO PROJETO
+
+webscrapping/
+├── main.py              - Script principal (executa tudo)
+├── scraper.py           - Lógica de web scraping
+├── database.py          - Gerenciamento do banco SQLite
+├── config.py            - Configurações
+│
+├── view_data.py         - Visualizador de dados
+├── exemplos.py          - Exemplos de uso
+├── analise_avancada.py  - Análises avançadas
+│
+├── setup.py             - Instala dependências
+├── validar.py           - Valida o ambiente
+│
+├── README.md            - Documentação
+├── QUICKSTART.txt       - Início rápido
+├── ESTRUTURA.txt        - Este arquivo
+├── requirements.txt     - Dependências
+│
+├── livros.csv           - Dados em CSV (gerado)
+└── books.db             - Banco de dados (gerado)
+
+
+ARQUIVOS PRINCIPAIS
+═════════════════
+
+main.py
+  • Executa o web scraping completo
+  • Salva em CSV e SQLite
+  • Mostra estatísticas
+  • Uso: python main.py
+
+setup.py
+  • Instala as dependências
+  • Uso: python setup.py
+
+view_data.py
+  • Menu para consultar dados
+
+exemplos.py
+  • Exemplos de uso dos módulos
+
+analise_avancada.py
+  • Análises mais detalhadas
+   • Uso: python view_data.py
+   • Opções: Ver CSV, ver banco, estatísticas, buscar
+
+📊 exemplos.py
+   • Descrição: Exemplos de uso dos módulos
+   • Função: Demonstra como usar scraper.py e database.py
+   • Uso: python exemplos.py
+   • Ideal para: Aprender a integrar em seus projetos
+
+📊 analisa_avancada.py
+   • Descrição: Análises e relatórios avançados
+   • Função: Gera relatórios detalhados em texto ou Excel
+   • Uso: python analisa_avancada.py
+   • Requisito extra: pip install openpyxl (para Excel)
+
+✓ validar.py
+   • Descrição: Validação do ambiente
+   • Função: Testa se tudo está configurado corretamente
+   • Uso: python validar.py
+   • Útil para: Diagnosticar problemas
+
+───────────────────────────────────────────────────────────────────────────────
+
+ARQUIVOS NÚCLEO (USE COMO BIBLIOTECAS):
+──────────────────────────────────────────────────────────────────────────────
+
+🔴 scraper.py
+   • Classe: BookScraper
+   • Métodos principais:
+     - fetch_page(url)           → Faz requisição HTTP
+     - parse_price(price_str)    → Converte preço
+     - extract_rating(rating)    → Converte avaliação
+     - scrape_books_from_page()  → Extrai livros de uma página
+     - scrape_all_books()        → Scraping completo (TODAS as páginas)
+   • Funções:
+     - scrape_books(delay)       → Função auxiliar
+
+🔴 database.py
+   • Classe: BookDatabase
+   • Métodos principais:
+     - create_connection()       → Conecta ao banco
+     - create_table()            → Cria tabela de livros
+     - insert_book()             → Insere um livro
+     - insert_many()             → Insere múltiplos livros
+     - get_all_books()           → Recupera todos os livros
+     - get_count()               → Conta livros no banco
+     - delete_all()              → Deleta tudo (cuidado!)
+     - close()                   → Fecha conexão
+   • Funções:
+     - setup_database()          → Setup automático
+
+───────────────────────────────────────────────────────────────────────────────
+
+ARQUIVOS DE CONFIGURAÇÃO:
+──────────────────────────────────────────────────────────────────────────────
+
+⚙️  config.py
+   • Descrição: Configurações centralizadas
+   • Conteúdo:
+     - BASE_URL                  → URL do site
+     - REQUEST_DELAY             → Delay entre requisições
+     - DATABASE_NAME             → Nome do banco
+     - CSV_FILENAME              → Nome do CSV
+     - USER_AGENT                → Navegador simulado
+     - E muito mais...
+
+───────────────────────────────────────────────────────────────────────────────
+
+ARQUIVOS DE DOCUMENTAÇÃO:
+──────────────────────────────────────────────────────────────────────────────
+
+📖 README.md
+   • Documentação completa do projeto
+   • Inclui: funcionamento, uso, exemplos, troubleshooting
+   • Linguagem: Inglês
+
+🚀 QUICKSTART.txt
+   • Guia rápido de início
+   • Inclui: passos básicos, dicas, exemplos rápidos
+   • Linguagem: Português
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 COMO COMEÇAR
+═══════════════════════════════════════════════════════════════════════════════
+
+OPÇÃO 1: Forma Rápida (Recomendado para primeira execução)
+──────────────────────────────────────────────────────────────────────────────
+
+  1. Abra o terminal no VS Code (Ctrl + `)
+  2. Execute: python setup.py
+  3. Depois: python main.py
+  4. Pronto! Os dados foram coletados
+
+OPÇÃO 2: Forma Manual
+──────────────────────────────────────────────────────────────────────────────
+
+  1. pip install -r requirements.txt
+  2. python main.py
+  3. python view_data.py (para ver os dados)
+
+OPÇÃO 3: Exploração Completa
+──────────────────────────────────────────────────────────────────────────────
+
+  1. python validar.py              (verificar ambiente)
+  2. python exemplos.py             (ver exemplos)
+  3. python main.py                 (executar scraping)
+  4. python view_data.py            (visualizar dados)
+  5. python analisa_avancada.py     (análises)
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 O QUE SERÁ COLETADO
+═══════════════════════════════════════════════════════════════════════════════
+
+Para CADA livro será coletado:
+  ✓ Nome do livro
+  ✓ Preço (em £)
+  ✓ Disponibilidade (In stock / Out of stock)
+  ✓ Avaliação (1 a 5 estrelas)
+
+Total esperado: ~200 livros (todas as páginas do site)
+
+Dados salvos em:
+  1. livros.csv          → Arquivo CSV com todas as colunas
+  2. books.db            → Banco SQLite estruturado
+
+═══════════════════════════════════════════════════════════════════════════════
+🔧 DICAS DE USO
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Para aumentar/diminuir velocidade:
+  • Altere REQUEST_DELAY em config.py
+
+✓ Para usar em seu código:
+  from scraper import scrape_books
+  books = scrape_books()
+
+✓ Para análises em Pandas:
+  import pandas as pd
+  df = pd.read_csv('livros.csv')
+  print(df.groupby('disponibilidade').size())
+
+✓ Para consultar banco de dados:
+  sqlite3 books.db
+  SELECT * FROM livros WHERE avaliacao > 4;
+
+═══════════════════════════════════════════════════════════════════════════════
+⚠️  REQUISITOS
+═══════════════════════════════════════════════════════════════════════════════
+
+Software:
+  • Python 3.6+ (recomendado 3.8+)
+  • Conexão com internet
+  • ~50MB de espaço livre
+
+Bibliotecas (instaladas automaticamente):
+  • requests         → Requisições HTTP
+  • beautifulsoup4   → Parsing HTML
+  • pandas           → Análise de dados
+  • lxml             → Parser XML/HTML
+  • sqlite3          → Banco de dados (built-in)
+
+Opcional:
+  • openpyxl         → Para exportar Excel (pip install openpyxl)
+  • tabulate         → Para formatação de tabelas
+
+═══════════════════════════════════════════════════════════════════════════════
+🆘 SUPORTE
+═══════════════════════════════════════════════════════════════════════════════
+
+Se encontrar problemas:
+
+1. Leia o README.md (documentação completa)
+2. Veja o QUICKSTART.txt (guia rápido)
+3. Execute validar.py (testa o ambiente)
+4. Veja exemplos.py (como usar os módulos)
+
+Problemas comuns:
+
+P: "ModuleNotFoundError"
+R: python setup.py (ou pip install -r requirements.txt)
+
+P: "Connection refused"
+R: Verifique internet ou se site está disponível
+
+P: "Database is locked"
+R: Feche outros programas que usam books.db
+
+═══════════════════════════════════════════════════════════════════════════════
+📝 NOTAS FINAIS
+═══════════════════════════════════════════════════════════════════════════════
+
+• Código está completamente comentado
+• Tratamento de erros robusto
+• Estrutura modular e reutilizável
+• Fácil de customizar e expandir
+• Respeita o servidor (delay entre requisições)
+• Evita bloqueios (headers de navegador real)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Criado com ❤️ para fins educacionais
+Pronto para usar no VS Code!
+
+═══════════════════════════════════════════════════════════════════════════════
