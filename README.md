@@ -105,4 +105,4 @@ Boas práticas de scraping implementadas
 👨‍💻 Autor
 
 Desenvolvido por Higor Padilha 🚀
-📎 [](https://www.linkedin.com/in/higor-padilha-41aaa4236/)
+📎 (https://www.linkedin.com/in/higor-padilha-41aaa4236/)
